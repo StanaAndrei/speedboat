@@ -103,6 +103,12 @@ Built binaries will be located under `./build/`:
 
 ## Quickstart: Running a Cluster & Desktop GUI
 
+### 0. Builds
+```bash
+# Optional wasm build
+./build/speedboat-master build-wasm -p examples/prime-cnt/ --wasi 
+```
+
 ### 1. Start NATS Cluster & Services
 
 ```bash
