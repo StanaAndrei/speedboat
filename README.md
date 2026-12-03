@@ -122,8 +122,8 @@ cd ..
 ```bash
 ./build/speedboat-master run \
   --project-dir examples/prime-cnt \
-  --no-build \
-  --wasm examples/prime-cnt/logic.wasm
+  --wasm examples/prime-cnt/logic.wasm \
+  # --no-build # Optional if build exists
 ```
 
 The master node generates tasks and displays the volunteer invite URL:
