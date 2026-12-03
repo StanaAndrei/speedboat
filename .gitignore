@@ -4,3 +4,4 @@ build/*
 examples/master.db
 *.db
 *.wasm
+*.db-*
