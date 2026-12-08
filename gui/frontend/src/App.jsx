@@ -275,20 +275,11 @@ export function App() {
         <div class="brand">
           <div class="brand-icon-wrap">
             <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="guiThrusterGlow" x1="18" y1="26" x2="18" y2="34" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#00f0ff" stop-opacity="0.8" />
-                  <stop offset="1" stop-color="#a855f7" stop-opacity="0" />
-                </linearGradient>
-                <linearGradient id="guiHullGradient" x1="18" y1="3" x2="18" y2="24" gradientUnits="userSpaceOnUse">
-                  <stop stop-color="#1e293b" />
-                  <stop offset="1" stop-color="#0f172a" />
-                </linearGradient>
-              </defs>
-              <path d="M14 26L18 34L22 26" stroke="url(#guiThrusterGlow)" stroke-width="2.5" stroke-linecap="round" />
-              <path d="M6 21L12 18M30 21L24 18" stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round" opacity="0.6" />
-              <polygon points="18,3 9,23 18,19 27,23" fill="url(#guiHullGradient)" stroke="#00f0ff" stroke-width="1.4" stroke-linejoin="round" />
-              <polygon points="18,8 14,18 18,16 22,18" fill="#00f0ff" fill-opacity="0.85" />
+              <path d="M4 27C10 27 16 25 22 21" stroke="#00D2FF" strokeWidth="1.6" strokeLinecap="round" opacity="0.9" />
+              <path d="M6 31C13 31 20 28 28 23" stroke="#22D3EE" strokeWidth="1.2" strokeLinecap="round" opacity="0.5" />
+              <path d="M7 22L13 13H24L32 18L26 23H9L7 22Z" fill="#0C202E" stroke="#F8FAFC" strokeWidth="1.5" strokeLinejoin="round" />
+              <path d="M10 19.5H25.5" stroke="#FF5A1F" strokeWidth="2" strokeLinecap="round" />
+              <path d="M15 13L18 9.5H23.5L25 13" stroke="#00D2FF" strokeWidth="1.4" strokeLinejoin="round" />
             </svg>
           </div>
           <div class="brand-text">
@@ -369,7 +360,9 @@ export function App() {
               class={`mode-btn ${computeMode === 'wasm' ? 'active' : ''}`}
               onClick={() => setComputeMode('wasm')}
             >
-              <span class="mode-icon">⚡</span>
+              <span class="mode-icon">
+                <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+              </span>
               <div class="mode-info">
                 <div class="mode-title">Lite Mode (Wazero WASM)</div>
                 <div class="mode-desc">Zero-install, instant in-memory sandboxed execution</div>
@@ -381,7 +374,9 @@ export function App() {
               class={`mode-btn ${computeMode === 'apptainer' ? 'active' : ''}`}
               onClick={handleSelectHeavyMode}
             >
-              <span class="mode-icon">🚀</span>
+              <span class="mode-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /><polyline points="3.27 6.96 12 12.01 20.73 6.96" /><line x1="12" y1="22.08" x2="12" y2="12" /></svg>
+              </span>
               <div class="mode-info">
                 <div class="mode-title">Heavy Mode ({engineCaps?.engine_name || 'Apptainer'})</div>
                 <div class="mode-desc">
@@ -464,7 +459,9 @@ export function App() {
             <div class="stat-card">
               <div class="stat-header">
                 <div class="stat-title">Target Project</div>
-                <span class="stat-icon">🎯</span>
+                <span class="stat-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="3" /></svg>
+                </span>
               </div>
               <div class="stat-value highlight-cyan" style={{ fontSize: '1.25rem' }}>
                 {preview ? preview.project_id : '-'}
@@ -473,9 +470,15 @@ export function App() {
             <div class="stat-card">
               <div class="stat-header">
                 <div class="stat-title">Runtime Engine</div>
-                <span class="stat-icon">{computeMode === 'apptainer' ? '🚀' : '⚡'}</span>
+                <span class="stat-icon">
+                  {computeMode === 'apptainer' ? (
+                    <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" /></svg>
+                  ) : (
+                    <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>
+                  )}
+                </span>
               </div>
-              <div class="stat-value" style={{ fontSize: '1.1rem', color: '#38bdf8' }}>
+              <div class="stat-value" style={{ fontSize: '1.1rem', color: 'var(--wake-cyan-bright)' }}>
                 {computeMode === 'apptainer'
                   ? `${engineCaps?.engine_name || 'Container'} ${enableGPU ? '(+GPU)' : ''}`
                   : 'Wazero WASM'}
@@ -484,14 +487,18 @@ export function App() {
             <div class="stat-card">
               <div class="stat-header">
                 <div class="stat-title">Tasks Completed</div>
-                <span class="stat-icon">⚡</span>
+                <span class="stat-icon">
+                  <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2" /></svg>
+                </span>
               </div>
               <div class="stat-value highlight-emerald">{metrics.tasks_completed}</div>
             </div>
             <div class="stat-card">
               <div class="stat-header">
                 <div class="stat-title">Total Compute Time</div>
-                <span class="stat-icon">⏱️</span>
+                <span class="stat-icon">
+                  <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></svg>
+                </span>
               </div>
               <div class="stat-value">{formatDuration(metrics.total_compute_ms)}</div>
             </div>
@@ -615,7 +622,7 @@ export function App() {
         <div class="modal-backdrop" onClick={() => { if (!isInstalling) setShowInstallModal(false); }}>
           <div class="modal-card" onClick={(e) => e.stopPropagation()}>
             <div class="modal-header" style="display: flex; justify-content: space-between; align-items: center;">
-              <h3>🚀 Install {engineCaps?.engine_name || 'Container Engine'}</h3>
+              <h3>Install {engineCaps?.engine_name || 'Container Engine'}</h3>
               {!isInstalling && (
                 <button
                   type="button"
@@ -687,7 +694,7 @@ export function App() {
         <div class="modal-backdrop">
           <div class="modal-card">
             <div class="modal-header">
-              <h3>ℹ️ Heavy Mode Platform Information</h3>
+              <h3>Heavy Mode Platform Information</h3>
             </div>
             <div class="modal-body">
               <p style="margin-bottom: 0.75rem;">

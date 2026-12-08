@@ -1,13 +1,17 @@
 :root {
-  --bg-hull: #060913;
-  --bg-surface: #0c1220;
-  --card-bg: rgba(14, 21, 37, 0.75);
+  --bg-hull: #06131c;
+  --bg-abyss: #071620;
+  --bg-surface: #0c202e;
+  --bg-surface-elevated: #10293b;
+  --card-bg: rgba(12, 32, 46, 0.82);
   --card-border: rgba(56, 189, 248, 0.16);
-  --card-border-hover: rgba(0, 240, 255, 0.45);
-  --wake-cyan: #00f0ff;
-  --wake-cyan-glow: rgba(0, 240, 255, 0.28);
-  --plasma-violet: #a855f7;
-  --plasma-glow: rgba(168, 85, 247, 0.25);
+  --card-border-hover: rgba(0, 210, 255, 0.45);
+  --racing-orange: #ff5a1f;
+  --racing-orange-hover: #f97316;
+  --racing-orange-glow: rgba(255, 90, 31, 0.28);
+  --wake-cyan: #00d2ff;
+  --wake-cyan-bright: #22d3ee;
+  --wake-cyan-glow: rgba(0, 210, 255, 0.24);
   --quantum-emerald: #10b981;
   --emerald-glow: rgba(16, 185, 129, 0.3);
   --solar-amber: #f59e0b;
@@ -16,7 +20,7 @@
   --text-primary: #f8fafc;
   --text-secondary: #94a3b8;
   --text-muted: #64748b;
-  --terminal-bg: rgba(7, 10, 18, 0.88);
+  --terminal-bg: rgba(5, 16, 24, 0.94);
 }
 
 * {
@@ -28,12 +32,12 @@
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", system-ui, sans-serif;
   background-color: var(--bg-hull);
-  background-image: 
-    radial-gradient(ellipse 90% 60% at 50% -10%, rgba(0, 240, 255, 0.12), transparent),
-    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(168, 85, 247, 0.08), transparent),
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  background-image:
+    radial-gradient(ellipse 90% 55% at 50% -10%, rgba(0, 210, 255, 0.09), transparent),
+    radial-gradient(ellipse 70% 50% at 100% 100%, rgba(16, 41, 59, 0.4), transparent),
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
   background-attachment: fixed;
   color: var(--text-primary);
   display: flex;
@@ -84,13 +88,13 @@ header::after {
 .brand-icon-wrap {
   width: 44px;
   height: 44px;
-  border-radius: 0.75rem;
-  background: rgba(0, 240, 255, 0.08);
-  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 0.45rem;
+  background: linear-gradient(135deg, rgba(16, 41, 59, 0.95), rgba(7, 22, 32, 0.95));
+  border: 1px solid rgba(56, 189, 248, 0.28);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 16px var(--wake-cyan-glow);
+  box-shadow: 0 0 14px rgba(0, 210, 255, 0.16);
   position: relative;
   overflow: hidden;
 }
@@ -98,16 +102,14 @@ header::after {
 .brand-logo {
   width: 30px;
   height: 30px;
-  filter: drop-shadow(0 0 6px var(--wake-cyan));
+  filter: drop-shadow(0 0 6px rgba(0, 210, 255, 0.4));
 }
 
 .brand-text h1 {
   font-size: 1.45rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  background: linear-gradient(135deg, #ffffff 40%, var(--wake-cyan) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -170,11 +172,11 @@ header::after {
 }
 
 .dot.computing {
-  background: var(--wake-cyan);
-  box-shadow: 0 0 10px var(--wake-cyan);
+  background: var(--racing-orange);
+  box-shadow: 0 0 10px var(--racing-orange);
 }
 .dot.computing + .radar-wave {
-  border-color: var(--wake-cyan);
+  border-color: var(--racing-orange);
   animation: radar-ping 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
 }
 
@@ -211,9 +213,9 @@ header::after {
   align-items: center;
   flex-wrap: wrap;
   gap: 0.75rem;
-  background: linear-gradient(90deg, rgba(14, 21, 37, 0.85) 0%, rgba(20, 29, 51, 0.85) 100%);
+  background: linear-gradient(90deg, rgba(12, 32, 46, 0.88) 0%, rgba(16, 41, 59, 0.88) 100%);
   border: 1px solid var(--card-border);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   padding: 0.65rem 1.25rem;
   backdrop-filter: blur(14px);
   position: relative;
@@ -227,7 +229,7 @@ header::after {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgba(0, 210, 255, 0.35), transparent);
 }
 
 .rank-tier-badge {
@@ -238,10 +240,10 @@ header::after {
   font-weight: 700;
   letter-spacing: 0.04em;
   padding: 0.25rem 0.75rem;
-  border-radius: 0.4rem;
-  background: rgba(168, 85, 247, 0.12);
-  border: 1px solid rgba(168, 85, 247, 0.3);
-  color: #d8b4fe;
+  border-radius: 0.35rem;
+  background: rgba(255, 90, 31, 0.14);
+  border: 1px solid rgba(255, 90, 31, 0.4);
+  color: #fdba74;
   text-transform: uppercase;
 }
 
@@ -266,7 +268,7 @@ header::after {
 .connect-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 0.85rem;
+  border-radius: 0.6rem;
   padding: 1.75rem;
   display: flex;
   flex-direction: column;
@@ -284,7 +286,7 @@ header::after {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--wake-cyan), var(--plasma-violet), transparent);
+  background: linear-gradient(90deg, var(--wake-cyan), var(--racing-orange), transparent);
 }
 
 .connect-header {
@@ -312,9 +314,9 @@ header::after {
 
 .input-field {
   flex: 1;
-  background: rgba(7, 10, 18, 0.8);
+  background: rgba(6, 19, 28, 0.88);
   border: 1px solid var(--card-border);
-  border-radius: 0.55rem;
+  border-radius: 0.4rem;
   padding: 0.75rem 1rem;
   color: var(--text-primary);
   font-size: 0.92rem;
@@ -329,9 +331,9 @@ header::after {
 }
 
 .preview-card {
-  background: rgba(7, 10, 18, 0.6);
-  border: 1px solid rgba(56, 189, 248, 0.12);
-  border-radius: 0.65rem;
+  background: rgba(7, 22, 32, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 0.45rem;
   padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -384,9 +386,9 @@ header::after {
 }
 
 .mode-btn {
-  background: rgba(14, 21, 37, 0.6);
+  background: rgba(12, 32, 46, 0.72);
   border: 1px solid var(--card-border);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   padding: 1.1rem;
   display: flex;
   align-items: flex-start;
@@ -400,20 +402,38 @@ header::after {
 }
 
 .mode-btn:hover {
-  background: rgba(20, 29, 51, 0.8);
-  border-color: rgba(0, 240, 255, 0.35);
+  background: rgba(16, 41, 59, 0.88);
+  border-color: rgba(0, 210, 255, 0.38);
   transform: translateY(-2px);
 }
 
 .mode-btn.active {
-  background: linear-gradient(135deg, rgba(0, 240, 255, 0.08) 0%, rgba(168, 85, 247, 0.08) 100%);
+  background: linear-gradient(135deg, rgba(0, 210, 255, 0.09) 0%, rgba(16, 41, 59, 0.92) 100%);
   border-color: var(--wake-cyan);
   box-shadow: 0 0 20px var(--wake-cyan-glow);
 }
 
 .mode-icon {
-  font-size: 1.6rem;
-  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border-radius: 0.35rem;
+  background: rgba(0, 210, 255, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  color: var(--wake-cyan-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mode-icon svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 
 .mode-title {
@@ -435,9 +455,9 @@ header::after {
   flex-wrap: wrap;
   gap: 0.75rem;
   padding: 0.75rem 1rem;
-  background: rgba(7, 10, 18, 0.6);
+  background: rgba(7, 22, 32, 0.75);
   border: 1px solid var(--card-border);
-  border-radius: 0.6rem;
+  border-radius: 0.45rem;
   font-size: 0.85rem;
 }
 
@@ -466,7 +486,7 @@ header::after {
 .stat-card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 0.85rem;
+  border-radius: 0.5rem;
   padding: 1.15rem 1.25rem;
   display: flex;
   flex-direction: column;
@@ -492,7 +512,7 @@ header::after {
 .stat-card:hover {
   border-color: var(--card-border-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0, 240, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 210, 255, 0.12);
 }
 
 .stat-card:hover::before {
@@ -514,8 +534,21 @@ header::after {
 }
 
 .stat-icon {
-  font-size: 0.95rem;
-  opacity: 0.7;
+  color: var(--wake-cyan-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.stat-icon svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
 }
 
 .stat-value {
@@ -544,7 +577,7 @@ header::after {
   gap: 1rem;
   background: var(--card-bg);
   border: 1px solid var(--card-border);
-  border-radius: 0.75rem;
+  border-radius: 0.5rem;
   padding: 0.85rem 1.25rem;
   backdrop-filter: blur(14px);
 }
@@ -578,11 +611,11 @@ header::after {
 .slider-badge {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.82rem;
-  background: rgba(7, 10, 18, 0.8);
+  background: rgba(6, 19, 28, 0.88);
   border: 1px solid var(--card-border);
   padding: 0.25rem 0.6rem;
   border-radius: 0.35rem;
-  color: var(--wake-cyan);
+  color: var(--wake-cyan-bright);
   font-weight: 700;
 }
 
@@ -593,7 +626,7 @@ header::after {
   padding: 0.6rem 1.25rem;
   font-size: 0.88rem;
   font-weight: 700;
-  border-radius: 0.55rem;
+  border-radius: 0.45rem;
   border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -601,14 +634,16 @@ header::after {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0ea5e9 0%, #00f0ff 100%);
-  color: #040914;
-  box-shadow: 0 0 16px var(--wake-cyan-glow);
+  background: var(--racing-orange);
+  border-color: var(--racing-orange);
+  color: #06131c;
+  box-shadow: 0 0 18px var(--racing-orange-glow);
 }
 
 .btn-primary:hover:not(:disabled) {
-  filter: brightness(1.15);
-  box-shadow: 0 0 24px rgba(0, 240, 255, 0.5);
+  background: var(--racing-orange-hover);
+  border-color: var(--racing-orange-hover);
+  box-shadow: 0 0 26px rgba(255, 90, 31, 0.48);
   transform: translateY(-1px);
 }
 
@@ -625,9 +660,9 @@ header::after {
 }
 
 .btn-outline:hover:not(:disabled) {
-  background: rgba(0, 240, 255, 0.08);
-  border-color: rgba(0, 240, 255, 0.4);
-  color: var(--wake-cyan);
+  background: rgba(0, 210, 255, 0.08);
+  border-color: rgba(0, 210, 255, 0.4);
+  color: var(--wake-cyan-bright);
 }
 
 .btn-danger {
@@ -647,7 +682,7 @@ header::after {
 .terminal-container {
   background: var(--terminal-bg);
   border: 1px solid var(--card-border);
-  border-radius: 0.85rem;
+  border-radius: 0.55rem;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -657,7 +692,7 @@ header::after {
 }
 
 .terminal-header {
-  background: rgba(14, 21, 37, 0.9);
+  background: rgba(12, 32, 46, 0.92);
   padding: 0.65rem 1rem;
   display: flex;
   justify-content: space-between;
@@ -736,8 +771,8 @@ header::after {
 }
 
 .filter-tab.active {
-  background: rgba(0, 240, 255, 0.15);
-  color: var(--wake-cyan);
+  background: rgba(0, 210, 255, 0.15);
+  color: var(--wake-cyan-bright);
 }
 
 .terminal-body {
@@ -768,7 +803,7 @@ header::after {
 }
 
 .terminal-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 240, 255, 0.4);
+  background: rgba(0, 210, 255, 0.4);
 }
 
 .log-line {
@@ -800,7 +835,7 @@ header::after {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(3, 7, 18, 0.82);
+  background: rgba(4, 12, 18, 0.85);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
@@ -810,9 +845,9 @@ header::after {
 }
 
 .modal-card {
-  background: linear-gradient(135deg, rgba(14, 21, 37, 0.95) 0%, rgba(20, 29, 51, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(12, 32, 46, 0.96) 0%, rgba(7, 22, 32, 0.96) 100%);
   border: 1px solid var(--card-border-hover);
-  border-radius: 0.85rem;
+  border-radius: 0.6rem;
   max-width: 520px;
   width: 100%;
   padding: 1.75rem;
@@ -831,7 +866,7 @@ header::after {
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, var(--wake-cyan), var(--plasma-violet));
+  background: linear-gradient(90deg, var(--wake-cyan), var(--racing-orange));
 }
 
 .modal-header h3 {
@@ -859,7 +894,7 @@ header::after {
 .progress-bar {
   width: 100%;
   height: 9px;
-  background: rgba(7, 10, 18, 0.9);
+  background: rgba(6, 19, 28, 0.92);
   border: 1px solid var(--card-border);
   border-radius: 9999px;
   overflow: hidden;
@@ -867,7 +902,7 @@ header::after {
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--wake-cyan), var(--plasma-violet));
+  background: linear-gradient(90deg, var(--wake-cyan), var(--racing-orange));
   box-shadow: 0 0 12px var(--wake-cyan-glow);
   transition: width 0.3s ease;
 }
