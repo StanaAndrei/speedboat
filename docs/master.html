@@ -6,7 +6,7 @@
   <title>Master Orchestrator Guide | Speedboat Grid</title>
   <meta name="description" content="Step-by-step setup instructions for scientists and master orchestrators running Project Speedboat volunteer computing grids.">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><polygon points='18,3 9,23 18,19 27,23' fill='%2300f0ff'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M7 22L13 13H24L32 18L26 23H9L7 22Z' fill='%230C202E' stroke='%23F8FAFC' stroke-width='1.5'/><path d='M10 19.5H25.5' stroke='%23FF5A1F' stroke-width='2' stroke-linecap='round'/><path d='M4 27C10 27 16 25 22 21' stroke='%2300D2FF' stroke-width='1.6' stroke-linecap='round'/></svg>">
 </head>
 <body class="doc-page">
 
@@ -16,20 +16,11 @@
       <a href="index.html" class="brand">
         <div class="brand-icon-wrap">
           <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="thrusterGlow" x1="18" y1="26" x2="18" y2="34" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" stop-opacity="0.8"/>
-                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="hullGradient" x1="18" y1="3" x2="18" y2="24" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1e293b"/>
-                <stop offset="1" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-            <path d="M14 26L18 34L22 26" stroke="url(#thrusterGlow)" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M6 21L12 18M30 21L24 18" stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-            <polygon points="18,3 9,23 18,19 27,23" fill="url(#hullGradient)" stroke="#00f0ff" stroke-width="1.4" stroke-linejoin="round"/>
-            <polygon points="18,8 14,18 18,16 22,18" fill="#00f0ff" fill-opacity="0.85"/>
+            <path d="M4 27C10 27 16 25 22 21" stroke="#00D2FF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+            <path d="M6 31C13 31 20 28 28 23" stroke="#22D3EE" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M7 22L13 13H24L32 18L26 23H9L7 22Z" fill="#0C202E" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 19.5H25.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15 13L18 9.5H23.5L25 13" stroke="#00D2FF" stroke-width="1.4" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -137,7 +128,7 @@
           <a href="#prerequisites" class="badge badge-cyan" style="text-decoration: none; padding: 0.4rem 0.8rem;">1. Prerequisites</a>
           <a href="#infrastructure" class="badge badge-cyan" style="text-decoration: none; padding: 0.4rem 0.8rem;">2. Infrastructure</a>
           <a href="#stream-contract" class="badge badge-cyan" style="text-decoration: none; padding: 0.4rem 0.8rem;">3. Stream Contract</a>
-          <a href="#baking" class="badge badge-violet" style="text-decoration: none; padding: 0.4rem 0.8rem;">4. Auto-Baking</a>
+          <a href="#baking" class="badge badge-orange" style="text-decoration: none; padding: 0.4rem 0.8rem;">4. Auto-Baking</a>
           <a href="#running-master" class="badge badge-emerald" style="text-decoration: none; padding: 0.4rem 0.8rem;">5. Launch Master</a>
           <a href="#consensus" class="badge badge-amber" style="text-decoration: none; padding: 0.4rem 0.8rem;">6. Anti-Cheating</a>
           <a href="#config-playground" class="badge badge-cyan" style="text-decoration: none; padding: 0.4rem 0.8rem;">⚡ Interactive Generator</a>
@@ -156,7 +147,7 @@
                 <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                   <span class="badge badge-cyan">CLI Binary Release</span>
                   <span class="badge badge-emerald" data-release-version>Latest Release</span>
-                  <span class="badge badge-violet">Linux x86_64</span>
+                  <span class="badge badge-orange">Linux x86_64</span>
                 </div>
                 <h2 style="font-size: 1.5rem; font-weight: 800; color: #fff;">Download Master Orchestrator CLI</h2>
                 <p style="color: var(--text-secondary); max-width: 780px; margin-top: 0.4rem; font-size: 0.92rem;">
@@ -319,7 +310,7 @@
             </div>
 
             <div class="feature-card">
-              <div class="badge badge-violet" style="width: fit-content;">Phase B: Worker</div>
+              <div class="badge badge-orange" style="width: fit-content;">Phase B: Worker</div>
               <h3 style="font-size: 1.1rem; font-weight: 700;">logic.cpp / logic.wasm</h3>
               <p class="feature-desc">
                 Reads one task JSON from <code>stdin</code>, crunches the simulation, and prints the result JSON to <code>stdout</code>.
@@ -365,7 +356,7 @@ sys.stdout.flush()</code></pre>
         <!-- Step 4: Auto-Baking WASM & Containers -->
         <div id="baking" style="margin-bottom: 3.5rem;">
           <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-            <span class="badge badge-violet" style="font-size: 0.85rem; padding: 0.3rem 0.8rem;">Step 4</span>
+            <span class="badge badge-orange" style="font-size: 0.85rem; padding: 0.3rem 0.8rem;">Step 4</span>
             <h2 style="font-size: 1.8rem; font-weight: 800;">Baking Scientific Payloads</h2>
           </div>
           <p style="color: var(--text-secondary); margin-bottom: 1.2rem;">
@@ -396,7 +387,7 @@ sys.stdout.flush()</code></pre>
             <div class="stat-card">
               <div class="stat-header">
                 <span class="stat-title">Target: Heavy Compute</span>
-                <span class="badge badge-plasma">OCI / Docker Image</span>
+                <span class="badge badge-orange">OCI / Docker Image</span>
               </div>
               <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.8rem 0;">
                 Bakes and tags an unprivileged container image and pushes it to the local registry for GPU passthrough:
@@ -656,8 +647,9 @@ go run ./cmd/master run \
         <div>
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <svg class="brand-logo" viewBox="0 0 36 36" fill="none" style="width: 22px; height: 22px;">
-              <polygon points="18,3 9,23 18,19 27,23" fill="#1e293b" stroke="#00f0ff" stroke-width="1.4"/>
-              <polygon points="18,8 14,18 18,16 22,18" fill="#00f0ff"/>
+              <path d="M4 27C10 27 16 25 22 21" stroke="#00D2FF" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M7 22L13 13H24L32 18L26 23H9L7 22Z" fill="#0C202E" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M10 19.5H25.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <span style="font-weight: 800; font-size: 1rem; color: #fff;">SPEEDBOAT</span>
           </div>

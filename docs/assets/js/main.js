@@ -66,7 +66,7 @@ function initWakeCanvas() {
         vy: 2.2 + Math.random() * 2.8,
         length: 8 + Math.random() * 18,
         alpha: 0.4 + Math.random() * 0.3,
-        color: Math.random() > 0.3 ? '0, 240, 255' : '168, 85, 247'
+        color: Math.random() > 0.2 ? '0, 210, 255' : '255, 90, 31'
       });
     }
   }
@@ -105,9 +105,9 @@ function initWakeCanvas() {
       ctx.moveTo(w.cx, w.cy);
       ctx.lineTo(w.cx + w.spread, w.cy + w.spread * 0.55);
 
-      ctx.strokeStyle = `rgba(0, 240, 255, ${w.alpha})`;
+      ctx.strokeStyle = `rgba(0, 210, 255, ${w.alpha})`;
       ctx.lineWidth = 1.2;
-      ctx.shadowColor = '#00f0ff';
+      ctx.shadowColor = '#00d2ff';
       ctx.shadowBlur = 6;
       ctx.stroke();
       ctx.restore();
@@ -139,8 +139,8 @@ function initWakeCanvas() {
     ctx.save();
     const rayAlpha = 0.12;
     const gradLeft = ctx.createLinearGradient(boat.x - 14, boat.y + 14, 0, height);
-    gradLeft.addColorStop(0, `rgba(0, 240, 255, ${rayAlpha})`);
-    gradLeft.addColorStop(1, 'rgba(0, 240, 255, 0)');
+    gradLeft.addColorStop(0, `rgba(0, 210, 255, ${rayAlpha})`);
+    gradLeft.addColorStop(1, 'rgba(0, 210, 255, 0)');
     ctx.beginPath();
     ctx.moveTo(boat.x - 14, boat.y + 14);
     ctx.lineTo(Math.max(0, boat.x - width * 0.6), height);
@@ -149,8 +149,8 @@ function initWakeCanvas() {
     ctx.stroke();
 
     const gradRight = ctx.createLinearGradient(boat.x + 14, boat.y + 14, width, height);
-    gradRight.addColorStop(0, `rgba(0, 240, 255, ${rayAlpha})`);
-    gradRight.addColorStop(1, 'rgba(0, 240, 255, 0)');
+    gradRight.addColorStop(0, `rgba(0, 210, 255, ${rayAlpha})`);
+    gradRight.addColorStop(1, 'rgba(0, 210, 255, 0)');
     ctx.beginPath();
     ctx.moveTo(boat.x + 14, boat.y + 14);
     ctx.lineTo(Math.min(width, boat.x + width * 0.6), height);
@@ -166,9 +166,9 @@ function initWakeCanvas() {
 
     // Glowing Thruster Flare
     const thrusterGrad = ctx.createLinearGradient(0, 14, 0, 36);
-    thrusterGrad.addColorStop(0, 'rgba(0, 240, 255, 0.8)');
-    thrusterGrad.addColorStop(0.6, 'rgba(168, 85, 247, 0.4)');
-    thrusterGrad.addColorStop(1, 'rgba(168, 85, 247, 0)');
+    thrusterGrad.addColorStop(0, 'rgba(255, 90, 31, 0.85)');
+    thrusterGrad.addColorStop(0.6, 'rgba(0, 210, 255, 0.45)');
+    thrusterGrad.addColorStop(1, 'rgba(0, 210, 255, 0)');
     ctx.beginPath();
     ctx.moveTo(-4, 16);
     ctx.lineTo(0, 32);
@@ -182,7 +182,7 @@ function initWakeCanvas() {
     ctx.lineTo(-28, 22);
     ctx.moveTo(16, 14);
     ctx.lineTo(28, 22);
-    ctx.strokeStyle = 'rgba(0, 240, 255, 0.6)';
+    ctx.strokeStyle = 'rgba(0, 210, 255, 0.6)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -193,11 +193,11 @@ function initWakeCanvas() {
     ctx.lineTo(0, 11);   // Keel notch
     ctx.lineTo(15, 16);  // Right stern
     ctx.closePath();
-    ctx.fillStyle = 'rgba(10, 16, 30, 0.85)';
+    ctx.fillStyle = 'rgba(12, 32, 46, 0.9)';
     ctx.fill();
-    ctx.strokeStyle = '#00f0ff';
+    ctx.strokeStyle = '#00d2ff';
     ctx.lineWidth = 1.4;
-    ctx.shadowColor = '#00f0ff';
+    ctx.shadowColor = '#00d2ff';
     ctx.shadowBlur = 10;
     ctx.stroke();
 
@@ -208,7 +208,7 @@ function initWakeCanvas() {
     ctx.lineTo(0, 2);
     ctx.lineTo(6, 4);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(0, 240, 255, 0.75)';
+    ctx.fillStyle = 'rgba(0, 210, 255, 0.75)';
     ctx.fill();
 
     ctx.restore();

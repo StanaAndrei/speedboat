@@ -6,7 +6,7 @@
   <title>Speedboat Grid | Universal Volunteer Computing Blueprint</title>
   <meta name="description" content="A modern, modular volunteer computing platform separating scientific logic from untrusted infrastructure with zero-friction single-binary and browser Web Workers.">
   <link rel="stylesheet" href="assets/css/styles.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><polygon points='18,3 9,23 18,19 27,23' fill='%2300f0ff'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M7 22L13 13H24L32 18L26 23H9L7 22Z' fill='%230C202E' stroke='%23F8FAFC' stroke-width='1.5'/><path d='M10 19.5H25.5' stroke='%23FF5A1F' stroke-width='2' stroke-linecap='round'/><path d='M4 27C10 27 16 25 22 21' stroke='%2300D2FF' stroke-width='1.6' stroke-linecap='round'/></svg>">
 </head>
 <body>
   <!-- Dynamic Hydrofoil Wake Particle Canvas -->
@@ -18,20 +18,11 @@
       <a href="index.html" class="brand">
         <div class="brand-icon-wrap">
           <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="thrusterGlow" x1="18" y1="26" x2="18" y2="34" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" stop-opacity="0.8"/>
-                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="hullGradient" x1="18" y1="3" x2="18" y2="24" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1e293b"/>
-                <stop offset="1" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-            <path d="M14 26L18 34L22 26" stroke="url(#thrusterGlow)" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M6 21L12 18M30 21L24 18" stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-            <polygon points="18,3 9,23 18,19 27,23" fill="url(#hullGradient)" stroke="#00f0ff" stroke-width="1.4" stroke-linejoin="round"/>
-            <polygon points="18,8 14,18 18,16 22,18" fill="#00f0ff" fill-opacity="0.85"/>
+            <path d="M4 27C10 27 16 25 22 21" stroke="#00D2FF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+            <path d="M6 31C13 31 20 28 28 23" stroke="#22D3EE" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M7 22L13 13H24L32 18L26 23H9L7 22Z" fill="#0C202E" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 19.5H25.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15 13L18 9.5H23.5L25 13" stroke="#00D2FF" stroke-width="1.4" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -140,14 +131,17 @@
         </p>
 
         <div class="hero-cta-cluster">
-          <a href="volunteer.html#web" class="btn btn-solid-cyan btn-lg">
-            <span>⚡ Start Web Computing</span>
+          <a href="volunteer.html#web" class="btn btn-orange btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span>Start Web Computing</span>
           </a>
           <a href="master.html" class="btn btn-outline btn-lg">
-            <span>🎯 Master Setup Guide</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            <span>Master Setup Guide</span>
           </a>
-          <button class="btn btn-plasma btn-lg" data-open-download>
-            <span>💾 Get Desktop Agent</span>
+          <button class="btn btn-cyan btn-lg" data-open-download>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Get Desktop Agent</span>
           </button>
         </div>
 
@@ -165,7 +159,7 @@
           </div>
           <div class="ticker-item">
             <span class="ticker-label">Tasks Verified Today</span>
-            <span class="ticker-val violet">2,419,080</span>
+            <span class="ticker-val orange">2,419,080</span>
           </div>
           <div class="ticker-item">
             <span class="ticker-label">Consensus Rate</span>
@@ -176,7 +170,7 @@
     </section>
 
     <!-- Architecture Visualizer Section -->
-    <section class="section" style="padding-top: 2rem;">
+    <section class="section arch-section" style="padding-top: 2rem;">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">High-Altitude Architecture</span>
@@ -190,8 +184,14 @@
           <div class="arch-grid-flow">
             <!-- Master Node -->
             <div class="arch-node active-node" data-node="master">
+              <div class="arch-node-meta">
+                <span class="arch-node-meta-id">NODE_01 // ORCHESTRATOR</span>
+                <span>TX:4222</span>
+              </div>
               <div class="arch-node-header">
-                <div class="arch-node-icon">🎯</div>
+                <div class="arch-node-icon">
+                  <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="1.5"/><rect x="2" y="13" width="20" height="8" rx="1.5"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+                </div>
                 <div>
                   <div class="arch-node-title">Master Orchestrator</div>
                   <div class="arch-node-sub">cmd/master</div>
@@ -220,8 +220,14 @@
             <div class="workers-stack">
               <!-- Primary Worker -->
               <div class="arch-node" data-node="desktop">
+                <div class="arch-node-meta">
+                  <span class="arch-node-meta-id">NODE_02 // NATIVE_WORKER</span>
+                  <span>90% NATIVE</span>
+                </div>
                 <div class="arch-node-header">
-                  <div class="arch-node-icon">💻</div>
+                  <div class="arch-node-icon">
+                    <svg viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  </div>
                   <div>
                     <div class="arch-node-title">Primary Worker (Native Go Agent)</div>
                     <div class="arch-node-sub">agent.exe / Wails v3 / CLI</div>
@@ -232,15 +238,21 @@
                 </p>
                 <div style="margin-top: 0.8rem; display: flex; gap: 0.4rem;">
                   <span class="badge badge-cyan">Zero Admin</span>
-                  <span class="badge badge-violet">CUDA / ROCm</span>
+                  <span class="badge badge-orange">CUDA / ROCm</span>
                   <span class="badge badge-emerald">90% Native</span>
                 </div>
               </div>
 
               <!-- Secondary Worker -->
               <div class="arch-node" data-node="browser">
+                <div class="arch-node-meta">
+                  <span class="arch-node-meta-id">NODE_03 // WASM_WORKER</span>
+                  <span>SANDBOXED</span>
+                </div>
                 <div class="arch-node-header">
-                  <div class="arch-node-icon">🌐</div>
+                  <div class="arch-node-icon">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                  </div>
                   <div>
                     <div class="arch-node-title">Secondary Worker (Browser WASM)</div>
                     <div class="arch-node-sub">nats.ws / Web Worker</div>
@@ -270,7 +282,7 @@
     </section>
 
     <!-- Core Pillars / Innovation Grid -->
-    <section class="section" style="background: rgba(10, 15, 28, 0.4);">
+    <section class="section" style="background: rgba(7, 22, 32, 0.55); border-top: 1px solid rgba(56, 189, 248, 0.08); border-bottom: 1px solid rgba(56, 189, 248, 0.08);">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Key Innovations</span>
@@ -283,7 +295,9 @@
         <div class="grid-3">
           <!-- Pillar 1 -->
           <div class="feature-card">
-            <div class="feature-icon-wrap">🪟</div>
+            <div class="feature-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+            </div>
             <h3 class="feature-title">The Windows "Holy Grail"</h3>
             <p class="feature-desc">
               Windows adoption usually dies on WSL2 or Docker Desktop setups. Speedboat compiles to a pure Go static binary (<code>agent.exe</code>) with zero external dependencies, no CGO, and no admin rights needed.
@@ -292,7 +306,9 @@
 
           <!-- Pillar 2 -->
           <div class="feature-card">
-            <div class="feature-icon-wrap">⚡</div>
+            <div class="feature-icon-wrap">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
             <h3 class="feature-title">Silent In-Memory JIT</h3>
             <p class="feature-desc">
               Embedded <strong>wazero</strong> runtime compiles WebAssembly bytecode directly into native x86-64 and ARM64 machine instructions in memory, achieving 85–90% of native speed with complete software isolation.
@@ -301,7 +317,9 @@
 
           <!-- Pillar 3 -->
           <div class="feature-card">
-            <div class="feature-icon-wrap">🔬</div>
+            <div class="feature-icon-wrap">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            </div>
             <h3 class="feature-title">The Standard Stream Contract</h3>
             <p class="feature-desc">
               Scientists write normal scientific code without distributed systems headaches: Generator (emits task JSON), Logic (calculates result JSON from stdin), and Reducer (aggregates verified batches).
@@ -310,7 +328,9 @@
 
           <!-- Pillar 4 -->
           <div class="feature-card">
-            <div class="feature-icon-wrap">🛡️</div>
+            <div class="feature-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
             <h3 class="feature-title">Zero-Trust Sandboxing</h3>
             <p class="feature-desc">
               Workloads run inside strict memory jails or rootless Linux namespaces. Faulty scientific code triggers runtime traps, killing the task instantly while leaving the volunteer's computer rock-solid.
@@ -319,7 +339,9 @@
 
           <!-- Pillar 5 -->
           <div class="feature-card">
-            <div class="feature-icon-wrap">⚖️</div>
+            <div class="feature-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+            </div>
             <h3 class="feature-title">FP Determinism & Anti-Cheating</h3>
             <p class="feature-desc">
               Floating-point differences between architectures are resolved using epsilon-tolerance comparison and 3-way majority consensus. Spot-check trap tasks catch spoofers.
@@ -328,7 +350,9 @@
 
           <!-- Pillar 6 -->
           <div class="feature-card">
-            <div class="feature-icon-wrap">🎮</div>
+            <div class="feature-icon-wrap">
+              <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
             <h3 class="feature-title">Gamified Pilot Telemetry</h3>
             <p class="feature-desc">
               Volunteer retention thrives on real-time feedback: dynamic FLOPS credit tickers, cockpit avionics HUDs, and 5-tier Pilot Rank badges from Cadet to Mach-10 Grand Architect.
@@ -409,7 +433,7 @@
     </section>
 
     <!-- Pilot Rank Gamification Ladder -->
-    <section class="section" style="background: rgba(10, 15, 28, 0.4);">
+    <section class="section" style="background: rgba(7, 22, 32, 0.55); border-top: 1px solid rgba(56, 189, 248, 0.08); border-bottom: 1px solid rgba(56, 189, 248, 0.08);">
       <div class="container">
         <div class="section-header">
           <span class="section-tag">Volunteer Recognition</span>
@@ -437,7 +461,7 @@
           <div class="rank-card">
             <div class="rank-icon-wrap">🚀</div>
             <div class="rank-title">Supersonic Voyager</div>
-            <span class="rank-badge badge-violet">20–49 Tasks</span>
+            <span class="rank-badge badge-orange">20–49 Tasks</span>
             <div class="rank-desc">Consistent contribution across batch task distributions.</div>
           </div>
 
@@ -461,15 +485,15 @@
     <!-- Ready to Deploy CTA Banner -->
     <section class="section" style="text-align: center;">
       <div class="container">
-        <div style="background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(168, 85, 247, 0.05)); border: 1px solid var(--card-border-hover); border-radius: var(--radius-xl); padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+        <div style="background: linear-gradient(135deg, rgba(12, 32, 46, 0.92), rgba(7, 22, 32, 0.95)); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: var(--radius-xl); padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; backdrop-filter: blur(16px); box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
           <h2 style="font-size: 2.4rem; font-weight: 800; margin-bottom: 1rem;">Ready to Power the HyperGrid?</h2>
           <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem; font-size: 1.1rem;">
             Whether you are a scientist orchestrating distributed calculations or a volunteer donating spare CPU/GPU cycles, Speedboat gets you live in seconds.
           </p>
           <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
             <a href="master.html" class="btn btn-outline btn-lg">Orchestrate as Master</a>
-            <a href="volunteer.html#web" class="btn btn-solid-cyan btn-lg">Try In-Browser Compute</a>
-            <button class="btn btn-plasma btn-lg" data-open-download>Download Desktop Client</button>
+            <a href="volunteer.html#web" class="btn btn-orange btn-lg">Try In-Browser Compute</a>
+            <button class="btn btn-cyan btn-lg" data-open-download>Download Desktop Client</button>
           </div>
         </div>
       </div>
@@ -547,8 +571,9 @@
         <div>
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <svg class="brand-logo" viewBox="0 0 36 36" fill="none" style="width: 22px; height: 22px;">
-              <polygon points="18,3 9,23 18,19 27,23" fill="#1e293b" stroke="#00f0ff" stroke-width="1.4"/>
-              <polygon points="18,8 14,18 18,16 22,18" fill="#00f0ff"/>
+              <path d="M4 27C10 27 16 25 22 21" stroke="#00D2FF" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M7 22L13 13H24L32 18L26 23H9L7 22Z" fill="#0C202E" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M10 19.5H25.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
             </svg>
             <span style="font-weight: 800; font-size: 1rem; color: #fff;">SPEEDBOAT</span>
           </div>
