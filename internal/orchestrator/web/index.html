@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Speedboat Grid - High-Speed Volunteer Telemetry</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'><path d='M7 22L13 13H24L32 18L26 23H9L7 22Z' fill='%230C202E' stroke='%23F8FAFC' stroke-width='1.5'/><path d='M10 19.5H25.5' stroke='%23FF5A1F' stroke-width='2' stroke-linecap='round'/><path d='M4 27C10 27 16 25 22 21' stroke='%2300D2FF' stroke-width='1.6' stroke-linecap='round'/></svg>">
 </head>
 <body>
   <div class="container">
@@ -12,24 +13,11 @@
       <div class="brand">
         <div class="brand-icon-wrap">
           <svg class="brand-logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="thrusterGlow" x1="18" y1="26" x2="18" y2="34" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#00f0ff" stop-opacity="0.8"/>
-                <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="hullGradient" x1="18" y1="3" x2="18" y2="24" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#1e293b"/>
-                <stop offset="1" stop-color="#0f172a"/>
-              </linearGradient>
-            </defs>
-            <!-- Thruster trails -->
-            <path d="M14 26L18 34L22 26" stroke="url(#thrusterGlow)" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Hydrodynamic wake lines -->
-            <path d="M6 21L12 18M30 21L24 18" stroke="#00f0ff" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
-            <!-- Supersonic Hydrofoil Hull -->
-            <polygon points="18,3 9,23 18,19 27,23" fill="url(#hullGradient)" stroke="#00f0ff" stroke-width="1.4" stroke-linejoin="round"/>
-            <!-- Inner Cockpit Glow -->
-            <polygon points="18,8 14,18 18,16 22,18" fill="#00f0ff" fill-opacity="0.85"/>
+            <path d="M4 27C10 27 16 25 22 21" stroke="#00D2FF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+            <path d="M6 31C13 31 20 28 28 23" stroke="#22D3EE" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+            <path d="M7 22L13 13H24L32 18L26 23H9L7 22Z" fill="#0C202E" stroke="#F8FAFC" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M10 19.5H25.5" stroke="#FF5A1F" stroke-width="2" stroke-linecap="round"/>
+            <path d="M15 13L18 9.5H23.5L25 13" stroke="#00D2FF" stroke-width="1.4" stroke-linejoin="round"/>
           </svg>
         </div>
         <div class="brand-text">
@@ -76,7 +64,9 @@
       <div class="stat-card">
         <div class="stat-header">
           <div class="stat-title">Target Project</div>
-          <span class="stat-icon">🎯</span>
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
         </div>
         <div class="stat-value highlight-cyan" id="val-project" style="font-size: 1.25rem;">-</div>
       </div>
@@ -84,7 +74,9 @@
       <div class="stat-card">
         <div class="stat-header">
           <div class="stat-title">Tasks Completed</div>
-          <span class="stat-icon">⚡</span>
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
         </div>
         <div class="stat-value highlight-emerald" id="val-tasks">0</div>
       </div>
@@ -92,7 +84,9 @@
       <div class="stat-card">
         <div class="stat-header">
           <div class="stat-title">Total Compute Time</div>
-          <span class="stat-icon">⏱️</span>
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </span>
         </div>
         <div class="stat-value" id="val-time">0 ms</div>
       </div>
@@ -100,7 +94,9 @@
       <div class="stat-card">
         <div class="stat-header">
           <div class="stat-title">Worker Node ID</div>
-          <span class="stat-icon">🌐</span>
+          <span class="stat-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </span>
         </div>
         <div class="stat-mono" id="val-worker">-</div>
       </div>
@@ -181,7 +177,7 @@
       // Update pilot rank tier
       let rank = 'Cadet Pilot';
       let icon = '⚡';
-      let styleClass = 'rgba(168, 85, 247, 0.12)';
+      let styleClass = 'rgba(255, 90, 31, 0.14)';
 
       if (tasksCompleted >= 200) {
         rank = 'Mach-10 Fleet Commander';
