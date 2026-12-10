@@ -9,7 +9,10 @@ else
   WAILS_TAGS :=
 endif
 
-.PHONY: build build-master-cli build-agent-cli build-gui build-mac build-linux build-win package-linux package-win clean compose-up compose-down test test-cluster test-cluster-2-agents test-cluster-3-agents test-master-only test-cluster-manual test-prime-cnt-cluster test-clean boot-agent add-agent add-agents list-agents stop-agents
+.PHONY: build build-master-cli build-agent-cli build-gui build-mac build-linux build-win package-linux package-win generate-icons clean compose-up compose-down test test-cluster test-cluster-2-agents test-cluster-3-agents test-master-only test-cluster-manual test-prime-cnt-cluster test-clean boot-agent add-agent add-agents list-agents stop-agents
+
+generate-icons:
+	python3 scripts/generate_icons.py
 
 build: build-master-cli build-agent-cli build-gui
 
