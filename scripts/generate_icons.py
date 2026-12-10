@@ -18,13 +18,17 @@ def main() -> None:
     appicon_path.parent.mkdir(parents=True, exist_ok=True)
     win_ico_path.parent.mkdir(parents=True, exist_ok=True)
 
+    resample_lanczos = (
+        Image.Resampling.LANCZOS if hasattr(Image, "Resampling") else Image.LANCZOS
+    )
+
     with Image.open(src_path) as img:
         rgba = img.convert("RGBA")
 
-        appicon = rgba.resize((1024, 1024), Image.Resampling.LANCZOS)
+        appicon = rgba.resize((1024, 1024), resample_lanczos)
         appicon.save(appicon_path, format="PNG")
 
-        trayicon = rgba.resize((64, 64), Image.Resampling.LANCZOS)
+        trayicon = rgba.resize((64, 64), resample_lanczos)
         trayicon.save(trayicon_path, format="PNG")
 
         ico_sizes = [(16, 16), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)]
