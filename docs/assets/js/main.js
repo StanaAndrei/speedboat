@@ -420,7 +420,7 @@ function initOSDetection() {
         }
         const orig = tag.getAttribute('data-original-text');
         if (!orig.includes('(Your OS)')) {
-          tag.textContent = `${orig} (Your OS)`;
+          tag.textContent = `${orig}` // (Your OS)`;
         }
       }
     } else {
